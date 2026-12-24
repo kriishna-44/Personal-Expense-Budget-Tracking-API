@@ -1,0 +1,38 @@
+[
+  {
+    "transactionId": "T1797948301404567",
+    "userId": "U1797947829963360",
+    "categoryId": "C1797947997421722",
+    "type": "Expense",
+    "amount": 250,
+    "transactionDate": "2026-12-10T00:00:00.000Z",
+    "description": "Lunch"
+  },
+  {
+    "transactionId": "T1797948485177836",
+    "userId": "U1797947829963360",
+    "categoryId": "C1797948113318131",
+    "type": "Income",
+    "amount": 20000,
+    "transactionDate": "2026-12-01T00:00:00.000Z",
+    "description": "Monthly Salary"
+  },
+  {
+    "transactionId": "T1797949055014604",
+    "userId": "U1797947829963360",
+    "categoryId": "C1797947997421722",
+    "type": "Expense",
+    "amount": 5000,
+    "transactionDate": "2026-12-22T00:00:00.000Z",
+    "description": "Budget limit testing"
+  },
+  {
+    "transactionId": "T1797952740726175",
+    "userId": "U1797952388929135",
+    "categoryId": "C1797952577817333",
+    "type": "Expense",
+    "amount": 250,
+    "transactionDate": "2026-12-22T00:00:00.000Z",
+    "description": "Lunch"
+  }
+]

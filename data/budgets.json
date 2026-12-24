@@ -1,0 +1,18 @@
+[
+  {
+    "budgetId": "B1797948591720308",
+    "userId": "U1797947829963360",
+    "categoryId": "C1797947997421722",
+    "month": 12,
+    "year": 2026,
+    "limitAmount": 5000
+  },
+  {
+    "budgetId": "B1797952995604116",
+    "userId": "U1797952388929135",
+    "categoryId": "C1797952577817333",
+    "month": 12,
+    "year": 2026,
+    "limitAmount": 5000
+  }
+]

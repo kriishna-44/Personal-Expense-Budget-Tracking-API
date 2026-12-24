@@ -1,0 +1,20 @@
+[
+  {
+    "goalId": "G1797948762484486",
+    "userId": "U1797947829963360",
+    "title": "New Laptop",
+    "targetAmount": 60000,
+    "currentAmount": 10000,
+    "targetDate": "2027-06-30T00:00:00.000Z",
+    "status": "In Progress"
+  },
+  {
+    "goalId": "G179795332321272",
+    "userId": "U1797952388929135",
+    "title": "New Laptop",
+    "targetAmount": 60000,
+    "currentAmount": 15000,
+    "targetDate": "2027-06-30T00:00:00.000Z",
+    "status": "In Progress"
+  }
+]

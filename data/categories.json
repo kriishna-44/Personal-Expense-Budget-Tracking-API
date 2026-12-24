@@ -1,0 +1,20 @@
+[
+  {
+    "categoryId": "C1797947997421722",
+    "userId": "U1797947829963360",
+    "name": "Food",
+    "type": "Expense"
+  },
+  {
+    "categoryId": "C1797948113318131",
+    "userId": "U1797947829963360",
+    "name": "Salary",
+    "type": "Income"
+  },
+  {
+    "categoryId": "C1797952577817333",
+    "userId": "U1797952388929135",
+    "name": "Food",
+    "type": "Expense"
+  }
+]

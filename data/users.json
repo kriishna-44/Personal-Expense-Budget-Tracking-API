@@ -1,0 +1,14 @@
+[
+  {
+    "userId": "U1797947829963360",
+    "name": "Asha",
+    "email": "asha@example.com",
+    "status": "Active"
+  },
+  {
+    "userId": "U1797952388929135",
+    "name": "Rahul",
+    "email": "rahul@example.com",
+    "status": "Active"
+  }
+]
