@@ -132,11 +132,19 @@ router.post("/", (req, res) => {
     });
 });
 
-// Retrieve transactions with filters
+// Retrieve transactions with filters and pagination
 router.get("/", (req, res) => {
     let a = read("transactions");
 
-    const { userId, month, year, categoryId, type } = req.query;
+    const {
+        userId,
+        month,
+        year,
+        categoryId,
+        type,
+        page,
+        limit
+    } = req.query;
 
     // Validate optional filters
     if (userId !== undefined && !isText(userId)) {
@@ -169,7 +177,23 @@ router.get("/", (req, res) => {
         });
     }
 
-    // Apply transaction filters
+    // Validate pagination parameters
+    const pageNumber = page === undefined ? 1 : Number(page);
+    const pageSize = limit === undefined ? 10 : Number(limit);
+
+    if (!Number.isInteger(pageNumber) || pageNumber < 1) {
+        return res.status(400).json({
+            error: "page must be a positive integer"
+        });
+    }
+
+    if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 100) {
+        return res.status(400).json({
+            error: "limit must be between 1 and 100"
+        });
+    }
+
+    // Apply existing transaction filters
     a = a.filter(t => {
         const d = new Date(t.transactionDate);
 
@@ -182,7 +206,26 @@ router.get("/", (req, res) => {
         );
     });
 
-    return res.json(a);
+    // Calculate pagination information
+    const totalRecords = a.length;
+    const totalPages = Math.ceil(totalRecords / pageSize);
+    const startIndex = (pageNumber - 1) * pageSize;
+
+    // Extract transactions for the requested page
+    const paginatedTransactions = a.slice(
+        startIndex,
+        startIndex + pageSize
+    );
+
+    // Send pagination metadata through response headers
+    res.set({
+        "X-Total-Count": String(totalRecords),
+        "X-Total-Pages": String(totalPages),
+        "X-Current-Page": String(pageNumber),
+        "X-Page-Size": String(pageSize)
+    });
+
+    return res.json(paginatedTransactions);
 });
 
 module.exports = router;
