@@ -4,6 +4,7 @@ const os = require("os");
 const url = require("url");
 
 const { ensureDataFiles } = require("./modules/storage");
+const errorHandler = require("./modules/errorHandler");
 
 const users = require("./routes/users");
 const categories = require("./routes/categories");
@@ -20,7 +21,7 @@ ensureDataFiles();
 // Built-in middleware
 app.use(express.json());
 
-// Custom middleware
+// Custom logging middleware
 app.use((req, res, next) => {
     console.log(new Date().toISOString(), req.method, req.url);
     next();
@@ -46,7 +47,10 @@ app.use("/api/async-demo", asyncDemo);
 
 // Node.js core modules demonstration
 app.get("/api/system-info", (req, res) => {
-    const parsedUrl = new url.URL(req.originalUrl, `http://${req.headers.host}`);
+    const parsedUrl = new url.URL(
+        req.originalUrl,
+        `http://${req.headers.host}`
+    );
 
     res.json({
         method: "Node.js core modules",
@@ -67,15 +71,8 @@ app.use((req, res) => {
     });
 });
 
-// Error handler
-app.use((err, req, res, next) => {
-    console.error(err);
-
-    // Bad JSON in the request body arrives here with status 400
-    res.status(err.status || 500).json({
-        error: err.status === 400 ? "Invalid JSON body" : "Server error"
-    });
-});
+// Centralized error handler (must be last)
+app.use(errorHandler);
 
 // Start server
 const PORT = process.env.PORT || 3000;
