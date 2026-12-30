@@ -17,6 +17,12 @@ test("isText rejects blank and non-text values", () => {
     assert.strictEqual(isText(10), false);
 });
 
+test("toNumber accepts only numbers and numeric strings", () => {
+    assert.strictEqual(toNumber("5"), 5);
+    assert.ok(Number.isNaN(toNumber("")));
+    assert.ok(Number.isNaN(toNumber(true)));
+});
+
 test("isMonth and isYear enforce their ranges", () => {
     assert.strictEqual(isMonth(12), true);
     assert.strictEqual(isMonth(13), false);
