@@ -290,3 +290,5 @@ Test the following:
 The Personal Expense and Budget Tracking API demonstrates the development of a RESTful application using Node.js and Express.js.
 
 It incorporates file handling, modular programming, middleware, input validation, centralized error handling, asynchronous programming, EventEmitter and API testing using Postman.
+
+> **Windows PowerShell:** if you see 'running scripts is disabled', use npm.cmd instead of npm.
