@@ -132,7 +132,7 @@ router.post("/", (req, res) => {
     });
 });
 
-// Retrieve transactions with filters and pagination
+// Retrieve transactions with filters, sorting and pagination
 router.get("/", (req, res) => {
     let a = read("transactions");
 
@@ -143,7 +143,9 @@ router.get("/", (req, res) => {
         categoryId,
         type,
         page,
-        limit
+        limit,
+        sortBy,
+        order
     } = req.query;
 
     // Validate optional filters
@@ -177,6 +179,19 @@ router.get("/", (req, res) => {
         });
     }
 
+    // Validate sorting parameters
+    if (sortBy !== undefined && !["date", "amount"].includes(sortBy)) {
+        return res.status(400).json({
+            error: "sortBy must be date or amount"
+        });
+    }
+
+    if (order !== undefined && !["asc", "desc"].includes(order)) {
+        return res.status(400).json({
+            error: "order must be asc or desc"
+        });
+    }
+
     // Validate pagination parameters
     const pageNumber = page === undefined ? 1 : Number(page);
     const pageSize = limit === undefined ? 10 : Number(limit);
@@ -193,7 +208,7 @@ router.get("/", (req, res) => {
         });
     }
 
-    // Apply existing transaction filters
+    // Apply transaction filters
     a = a.filter(t => {
         const d = new Date(t.transactionDate);
 
@@ -205,6 +220,25 @@ router.get("/", (req, res) => {
             (year === undefined || d.getUTCFullYear() === Number(year))
         );
     });
+
+    // Sort transactions before pagination
+    if (sortBy !== undefined) {
+        const direction = order === "asc" ? 1 : -1;
+
+        a.sort((first, second) => {
+            let comparison;
+
+            if (sortBy === "date") {
+                comparison =
+                    new Date(first.transactionDate).getTime() -
+                    new Date(second.transactionDate).getTime();
+            } else {
+                comparison = first.amount - second.amount;
+            }
+
+            return comparison * direction;
+        });
+    }
 
     // Calculate pagination information
     const totalRecords = a.length;
