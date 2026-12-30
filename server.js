@@ -1,3 +1,4 @@
+
 const express = require("express");
 const http = require("http");
 const os = require("os");
@@ -71,12 +72,17 @@ app.use((req, res) => {
     });
 });
 
-// Centralized error handler (must be last)
+// Centralized error handler
 app.use(errorHandler);
 
-// Start server
-const PORT = process.env.PORT || 3000;
+// Start server only when executed directly
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
 
-http.createServer(app).listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+    http.createServer(app).listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}
+
+// Export app for automated testing
+module.exports = app;
